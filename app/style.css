@@ -1,0 +1,261 @@
+/* Indonesia in Numbers — flat paper design.
+   Palette: paper #f8f6f0, ink #1a2e22, forest green #166534,
+   gold #b45309, teal #0e7490. No gradients, no web fonts, no images:
+   the first load is four small text files. */
+
+:root {
+  --paper: #f8f6f0;
+  --card: #ffffff;
+  --ink: #1a2e22;
+  --muted: #5c6b60;
+  --line: #dfe5dc;
+  --green: #166534;
+  --green-soft: #e6efe7;
+  --gold: #b45309;
+  --teal: #0e7490;
+  --teal-soft: #e2eef2;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--green); }
+a:hover { color: var(--teal); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until keyboard focus lands on it. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  z-index: 10;
+}
+.skip:focus { position: static; left: auto; display: inline-block; }
+
+/* --- header and navigation --- */
+header.site {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 20px 0;
+}
+header.site .wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand a {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.brand span { color: #b9c7bb; font-size: 14px; }
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  padding: 0;
+}
+nav a {
+  display: block;
+  color: #d7e0d8;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: 15px;
+}
+nav a:hover { color: #fff; background: #2a4231; }
+nav a[aria-current="page"] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 24px 20px 40px; }
+
+/* --- hero and headline stats --- */
+.hero h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 8px 0 12px;
+}
+.lede { font-size: 18px; color: var(--ink); max-width: 68ch; }
+.judge-note {
+  background: var(--teal-soft);
+  border-left: 4px solid var(--teal);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  max-width: 68ch;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0;
+}
+.stat h2 { font-size: 15px; margin: 0 0 4px; }
+.stat h2 a { color: var(--ink); text-decoration: none; }
+.stat h2 a:hover { color: var(--green); }
+.stat .big {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green);
+  margin: 0;
+}
+.stat .meta { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+.stat p:last-child { margin: 0; font-size: 15px; }
+
+/* --- search, chips and tables --- */
+.search-block { margin: 28px 0 8px; }
+.search-block h2 { font-size: 20px; margin: 0 0 8px; }
+.search-block label { display: block; font-weight: 600; margin-bottom: 4px; }
+.search-block input[type="search"] {
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.chips button {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--green);
+  background: var(--card);
+  color: var(--green);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chips button[aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+.empty { background: var(--green-soft); padding: 12px 16px; border-radius: var(--radius); }
+.empty button { font: inherit; color: var(--green); text-decoration: underline; background: none; border: none; cursor: pointer; padding: 0; }
+
+/* A wide table scrolls inside the page instead of widening it: without
+   this, the indicator table pushes a phone layout past the viewport. */
+.table-scroll { overflow-x: auto; margin: 16px 0 24px; }
+.table-scroll table.data { margin: 0; min-width: 560px; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 15px;
+}
+table.data caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 0;
+  caption-side: top;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.data thead th { background: var(--green-soft); }
+table.data tbody tr:last-child td { border-bottom: none; }
+table.data tbody tr.us { background: var(--teal-soft); }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data th button {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+}
+table.data th[aria-sort="ascending"] button::after { content: " ▲"; font-size: 11px; }
+table.data th[aria-sort="descending"] button::after { content: " ▼"; font-size: 11px; }
+
+/* --- charts --- */
+.chart { width: 100%; height: auto; display: block; margin: 12px 0 4px; }
+.chart .axis { fill: var(--muted); font-size: 12px; font-family: system-ui, sans-serif; }
+.chart .value { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: system-ui, sans-serif; }
+.chart .axis-title { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: system-ui, sans-serif; }
+.chart-note { color: var(--muted); font-size: 14px; margin: 4px 0 24px; }
+
+/* --- sections, detail pages, footer --- */
+.sections ul { columns: 2; gap: 32px; }
+.sections li { margin-bottom: 8px; break-inside: avoid; }
+.crumb { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+h1 { font-size: 30px; letter-spacing: -0.02em; margin: 8px 0 12px; }
+h2 { font-size: 22px; margin: 28px 0 8px; }
+h2:first-child { margin-top: 0; }
+.big-value {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green);
+  margin: 8px 0 4px;
+}
+.meta { color: var(--muted); font-size: 14px; }
+.note { color: var(--muted); font-size: 14px; }
+.source { border-top: 1px solid var(--line); padding: 8px 0; }
+.source h2 { font-size: 18px; margin: 8px 0 4px; }
+.source p { margin: 4px 0; overflow-wrap: anywhere; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--green-soft);
+  padding: 24px 20px 32px;
+}
+footer.site .wrap { max-width: 960px; margin: 0 auto; }
+footer.site h2 { font-size: 16px; margin: 0 0 8px; }
+footer.site p { font-size: 14px; color: var(--muted); max-width: 72ch; margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 28px; }
+  .big-value { font-size: 36px; }
+  .sections ul { columns: 1; }
+  main { padding: 16px 16px 32px; }
+  table.data { font-size: 14px; }
+  table.data th, table.data td { padding: 8px; }
+}
